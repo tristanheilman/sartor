@@ -237,7 +237,7 @@ the profile.
    `src/core/parse/merge-threshold.fixtures.ts` (21 `same-fact`: 12 rewordings,
    9 elaborations; 16 `different-fact`, including same-domain and
    near-identical-template pairs). Reproduce the table with
-   `npm run eval -- merge-threshold`. A *false merge* is a different-fact pair
+   `npx vitest run src/core/eval/merge-threshold --disableConsoleIntercept`. A *false merge* is a different-fact pair
    scored at or above the threshold (a bullet is filed as a variant and lost
    from the resume); a *missed duplicate* is a same-fact pair scored below it
    (a repeat is added as a new bullet).
@@ -249,7 +249,7 @@ the profile.
    | 0.50      | 2            | 0                 |
    | 0.55      | 1            | 0                 |
    | 0.60      | 0            | 0                 |
-   | 0.65      | 0            | 2                 |
+   | 0.65      | 0            | 1                 |
    | 0.70      | 0            | 3                 |
    | 0.75      | 0            | 4                 |
    | 0.80      | 0            | 5                 |
@@ -257,10 +257,10 @@ the profile.
    **Recommendation: keep 0.60.** It is the only step with zero errors on both
    sides. Below it, template-shaped bullets about different work ("Built a data
    pipeline in Python using Airflow for X") begin to merge; above it, genuine
-   rewordings (scores 0.60–0.75) are missed. Elaborations score 1.0 through
+   rewordings (scores from 0.625 up) are missed. Elaborations score 1.0 through
    containment and are unaffected by the threshold. Caveats: the pairs are
-   synthetic and the margin is thin on both sides (one reworded pair scores
-   exactly 0.60, the hardest different-fact pairs score 0.50–0.59), so this
+   synthetic and the margin is thin on both sides (the lowest reworded pair scores
+   0.625, the hardest different-fact pairs score 0.50–0.59), so this
    confirms the starting guess rather than proving it. Rerun the sweep after
    adding pairs from real, consented resumes. Since a false merge loses a bullet
    and a missed duplicate only adds noise, lean towards 0.65 if real data shows
